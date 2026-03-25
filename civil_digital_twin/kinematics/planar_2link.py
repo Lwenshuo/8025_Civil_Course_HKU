@@ -7,11 +7,13 @@ class Planar2Link:
     l1: float = 1.0
     l2: float = 0.8
 
+# https://en.wikipedia.org/wiki/Forward_kinematics#Planar_2-link_arm
     def fk(self, q1: float, q2: float) -> tuple[float, float]:
         x = self.l1 * math.cos(q1) + self.l2 * math.cos(q1 + q2)
         y = self.l1 * math.sin(q1) + self.l2 * math.sin(q1 + q2)
         return x, y
-
+    
+# https://en.wikipedia.org/wiki/Inverse_kinematics#Planar_2-link_arm
     def ik(self, x: float, y: float, elbow_up: bool = True) -> tuple[float, float]:
         r2 = x * x + y * y
         c2 = (r2 - self.l1**2 - self.l2**2) / (2 * self.l1 * self.l2)
